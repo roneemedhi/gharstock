@@ -1,0 +1,8 @@
+{
+  "name": "GharStock",
+  "short_name": "GharStock",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a1a2e"
+}

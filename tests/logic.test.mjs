@@ -1,0 +1,18 @@
+import assert from 'node:assert';
+import { daysLeft, statusFor, validateItem, sortUseFirst, summary, shoppingText } from '../src/logic.js';
+const today = new Date(2026, 11, 17);
+assert.equal(daysLeft('2026-12-17', today), 0);
+assert.equal(daysLeft('2026-12-20', today), 3);
+assert.equal(daysLeft('2026-12-16', today), -1);
+assert.equal(daysLeft('not-a-date', today), null);
+assert.equal(statusFor(-1), 'expired'); assert.equal(statusFor(2), 'use-now');
+assert.equal(statusFor(10), 'soon'); assert.equal(statusFor(40), 'ok');
+assert.ok(validateItem({ name: '', expiry: '2026-12-20' }));
+assert.ok(validateItem({ name: 'Milk', expiry: 'bad' }));
+assert.equal(validateItem({ name: 'Milk', expiry: '2026-12-20', qty: 2 }), '');
+const items = [{ name: 'Rice', expiry: '2027-06-01' }, { name: 'Milk', expiry: '2026-12-18' }, { name: 'Curd', expiry: '2026-12-15' }];
+assert.deepEqual(sortUseFirst(items, today).map(i => i.name), ['Curd', 'Milk', 'Rice']);
+assert.deepEqual(summary(items, today), { total: 3, expired: 1, useNow: 1, soon: 0, ok: 1 });
+assert.ok(shoppingText(items, today).includes('Milk'));
+assert.ok(!shoppingText(items, today).includes('Rice'));
+console.log('gharstock: all tests passed');
