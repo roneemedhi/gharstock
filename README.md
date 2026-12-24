@@ -2,13 +2,8 @@
 
 Free home pantry expiry tracker. See what to use first, before it goes to waste.
 
-## Live Production App
-
-https://pantry.productbyronee.me
-
-## Full Executive Portfolio
-
-https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://pantry.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Run locally
 
