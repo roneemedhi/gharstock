@@ -7,6 +7,8 @@ Free home pantry expiry tracker. See what to use first, before it goes to waste.
 
 ![GharStock home pantry expiry tracker showing items to use first](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Free home pantry expiry tracker. See what to use first, before it goes to waste.
