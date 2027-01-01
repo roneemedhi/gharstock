@@ -1,16 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GharStock, free pantry expiry tracker</title><meta name="description" content="Free home pantry expiry tracker. See what to use first, before it goes to waste. Private, in your browser.">
-<link rel="stylesheet" href="src/styles.css"><link rel="manifest" href="public/manifest.webmanifest">
-<script src="https://auth.productbyronee.me/admin-check.js" defer></script><style>/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}</style></head>
-<body><div class="wrap"><header><strong>GharStock</strong><button class="ghost" id="theme">Dark / light</button></header>
-<h1>Use it before you lose it.</h1><p class="tag">Add what is in your kitchen with its expiry date. GharStock sorts your use-first list, flags what is about to expire, and makes a replace list you can share. Free, no account, nothing leaves your browser.</p>
-<section class="card"><h2>Add an item</h2><div class="row"><div><label for="name">Item</label><input id="name" placeholder="e.g. Milk, atta, paneer"></div>
-<div><label for="expiry">Expiry date</label><input id="expiry" type="date"></div></div>
-<div class="row"><div><label for="qty">Quantity (optional)</label><input id="qty" type="number" min="1" placeholder="1"></div>
-<div><label for="place">Where (optional)</label><input id="place" placeholder="Fridge, shelf, freezer"></div></div>
-<p class="err" id="err"></p><button id="add">Add item</button><button class="ghost" id="sample">Load sample</button></section>
-<section class="card"><h2>Your use-first list</h2><p id="stats"></p><ul id="list"></ul>
-<button id="share">Copy replace list</button><button class="ghost" id="clear">Clear all</button><p id="msg"></p></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GharStock, free pantry expiry tracker</title>
+<meta name="description" content="Free home pantry expiry tracker. See what to use first, before it goes to waste. Private, in your browser.">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="src/styles.css">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header><strong>GharStock</strong><button class="ghost" id="theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><span data-theme-label>Dark</span></button></header>
+<h1>Use it before you lose it.</h1>
+<p class="tag">Add what is in your kitchen with its expiry date. GharStock sorts your use-first list, flags what is about to expire, and makes a replace list you can share. Free, no account, nothing leaves your browser.</p>
+<section class="card">
+<h2>Add an item</h2>
+<div class="row">
+<div><label for="name">Item</label><input id="name" placeholder="e.g. Milk, atta, paneer" autocomplete="off"></div>
+<div><label for="expiry">Expiry date</label><input id="expiry" type="date"></div>
 </div>
-<script type="module" src="src/app.js"></script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
-</body></html>
+<div class="row">
+<div><label for="qty">Quantity (optional)</label><input id="qty" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="1" aria-describedby="qty-hint"><p class="hint" id="qty-hint">Between 1 and 1,000,000. Larger quantities are not accepted, so a typing slip cannot distort your list.</p></div>
+<div><label for="place">Where (optional)</label><input id="place" placeholder="Fridge, shelf, freezer" autocomplete="off"></div>
+</div>
+<p class="err" id="err" role="alert"></p>
+<button id="add" type="button">Add item</button><button class="ghost" id="sample" type="button">Load sample</button>
+</section>
+<section class="card">
+<h2>Your use-first list</h2>
+<p id="stats" aria-live="polite"></p>
+<ul id="list"></ul>
+<button id="share" type="button">Copy replace list</button><button class="ghost" id="clear" type="button">Clear all</button>
+<p id="msg" aria-live="polite"></p>
+</section>
+</div>
+<script type="module" src="src/app.js"></script>
+<footer class="rm-footer">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+</body>
+</html>
